@@ -1,5 +1,5 @@
 const PROJECT_ID = "jama-karo";
-const BASE_URL = `https://googleapis.com{PROJECT_ID}/databases/(default)/documents`;
+const BASE_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 
 export const db = {
   async getRates() {
