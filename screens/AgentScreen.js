@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, Linking } from 'react-native';
 import { db } from '../firebaseConfig';
 
-export default function AgentScreen({ user, rates, onLogout }) {
+import { t } from '../localization';
+
+export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) {
   const [pickups, setPickups] = useState([]);
   const [actualWeights, setActualWeights] = useState({});
 
@@ -51,12 +53,12 @@ export default function AgentScreen({ user, rates, onLogout }) {
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
       <View style={styles.header}>
         <Text style={styles.title}>🚚 Agent: {user.name}</Text>
-        <TouchableOpacity onPress={fetchPickups}><Text style={{ color: '#2563eb', fontWeight: 'bold' }}>🔄 Refresh</Text></TouchableOpacity>
-        <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>Logout</Text></TouchableOpacity>
+        <TouchableOpacity onPress={fetchPickups}><Text style={{ color: '#2563eb', fontWeight: 'bold' }}>{t(language, 'refresh')}</Text></TouchableOpacity>
+        <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>{t(language, 'logout')}</Text></TouchableOpacity>
       </View>
 
       {pickups.length === 0 ? (
-        <Text style={styles.empty}>Abhi koi pending pickup nahi hai.</Text>
+        <Text style={styles.empty}>{t(language, 'pendingNone')}</Text>
       ) : (
         pickups.map((item) => (
           <View key={item.id} style={styles.card}>
@@ -72,7 +74,7 @@ export default function AgentScreen({ user, rates, onLogout }) {
                 <Text style={styles.btnText}>📞 Call</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.mapBtn} onPress={() => openMap(item.gpsLink)}>
-                <Text style={styles.btnText}>📍 Open GPS Map</Text>
+                <Text style={styles.btnText}>{t(language, 'gps')}</Text>
               </TouchableOpacity>
             </View>
 
@@ -85,7 +87,7 @@ export default function AgentScreen({ user, rates, onLogout }) {
             />
 
             <TouchableOpacity style={styles.doneBtn} onPress={() => completePickup(item)}>
-              <Text style={styles.doneBtnText}>✅ Weight Confirm & Payment Done</Text>
+              <Text style={styles.doneBtnText}>{t(language, 'complete')}</Text>
             </TouchableOpacity>
           </View>
         ))
