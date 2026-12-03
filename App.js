@@ -81,9 +81,9 @@ export default function App() {
         ))}
       </View>
       {restoringSession ? null : !user && <LoginScreen onLogin={handleLogin} language={language} />}
-      {user?.role === 'user' && <UserHomeScreen user={user} rates={rates} onLogout={handleLogout} />}
-      {user?.role === 'agent' && <AgentScreen user={user} rates={rates} onLogout={handleLogout} />}
-      {user?.role === 'admin' && <AdminScreen rates={rates} onRatesUpdated={loadRates} onLogout={handleLogout} />}
+      {user?.role === 'user' && <UserHomeScreen user={user} rates={rates} onLogout={handleLogout} language={language} />}
+      {user?.role === 'agent' && <AgentScreen user={user} rates={rates} onLogout={handleLogout} language={language} />}
+      {user?.role === 'admin' && <AdminScreen rates={rates} onRatesUpdated={loadRates} onLogout={handleLogout} language={language} />}
     </SafeAreaView>
   );
 }
