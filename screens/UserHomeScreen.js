@@ -4,7 +4,9 @@ import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
 import { db } from '../firebaseConfig';
 
-export default function UserHomeScreen({ user, rates, onLogout }) {
+import { t } from '../localization';
+
+export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' }) {
   const plasticOptions = Object.keys(rates);
   const [plasticType, setPlasticType] = useState(plasticOptions[0] || 'PET Bottles');
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -179,12 +181,12 @@ export default function UserHomeScreen({ user, rates, onLogout }) {
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
       <View style={styles.header}>
-        <Text style={styles.headerTitle}>Namaste, {user.name} 👋</Text>
-        <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>Logout</Text></TouchableOpacity>
+        <Text style={styles.headerTitle}>{t(language, 'greeting')}, {user.name} 👋</Text>
+        <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>{t(language, 'logout')}</Text></TouchableOpacity>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>📊 Aaj ke Plastic Rates (₹/kg)</Text>
+        <Text style={styles.cardTitle}>{t(language, 'todayRates')}</Text>
         {Object.entries(rates).map(([type, price]) => (
           <View key={type} style={styles.rateRow}>
             <Text style={styles.rateText}>{type}</Text>
@@ -194,9 +196,9 @@ export default function UserHomeScreen({ user, rates, onLogout }) {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>🚚 Plastic Pickup Book Karein</Text>
+        <Text style={styles.cardTitle}>{t(language, 'bookPickup')}</Text>
 
-        <Text style={styles.label}>Plastic ki Category Chunein:</Text>
+        <Text style={styles.label}>{t(language, 'category')}</Text>
         <TouchableOpacity
           style={styles.dropdownHeader}
           onPress={() => setDropdownOpen(!dropdownOpen)}
@@ -239,7 +241,7 @@ export default function UserHomeScreen({ user, rates, onLogout }) {
           </View>
         )}
 
-        <Text style={styles.label}>Andaazan Wazan (kg mein):</Text>
+        <Text style={styles.label}>{t(language, 'weight')}</Text>
         <TextInput
           style={styles.input}
           placeholder="Jaise: 5 ya 2.5"
@@ -257,7 +259,7 @@ export default function UserHomeScreen({ user, rates, onLogout }) {
           </View>
         )}
 
-        <Text style={styles.label}>Plastic Waste ki Photo (Optional):</Text>
+        <Text style={styles.label}>{t(language, 'photo')}</Text>
         <TouchableOpacity style={styles.photoBtn} onPress={pickPlasticPhoto}>
           <Text style={styles.photoBtnText}>
             {photoUri ? '🔄 Photo Badlein' : '📸 Plastic ki Photo Khinchein / Upload Karein'}
@@ -273,7 +275,7 @@ export default function UserHomeScreen({ user, rates, onLogout }) {
           </View>
         )}
 
-        <Text style={styles.label}>Pickup Address:</Text>
+        <Text style={styles.label}>{t(language, 'address')}</Text>
         <TextInput
           style={[styles.input, { height: 75, textAlignVertical: 'top' }]}
           placeholder="Pura Ghar / Dukaan ka Address likhein"
@@ -288,7 +290,7 @@ export default function UserHomeScreen({ user, rates, onLogout }) {
           </Text>
         </TouchableOpacity>
 
-        <Text style={styles.label}>Paisa Kaise Lenge?</Text>
+        <Text style={styles.label}>{t(language, 'payment')}</Text>
         <View style={styles.payRow}>
           {['UPI', 'Cash'].map((mode) => (
             <TouchableOpacity
