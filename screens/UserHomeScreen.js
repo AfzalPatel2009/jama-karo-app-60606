@@ -85,7 +85,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
       let location = await Location.getCurrentPositionAsync({
         accuracy: Location.Accuracy.Balanced
       });
-      const mapUrl = `https://google.com{location.coords.latitude},${location.coords.longitude}`;
+      const mapUrl = `https://www.google.com/maps?q=${location.coords.latitude},${location.coords.longitude}`;
       setGpsLink(mapUrl);
       Alert.alert('Location Captured ✅', 'Aapki Live GPS Location add ho gayi hai!');
     } catch (error) {
@@ -99,7 +99,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
     const adminWhatsApp = "919511926356";
     const encodedMsg = encodeURIComponent(message);
     const nativeWhatsAppUrl = `whatsapp://send?phone=${adminWhatsApp}&text=${encodedMsg}`;
-    const webFallbackUrl = `https://wa.me{adminWhatsApp}?text=${encodedMsg}`;
+    const webFallbackUrl = `https://wa.me/${adminWhatsApp}?text=${encodedMsg}`;
 
     try {
       await Linking.openURL(nativeWhatsAppUrl);
