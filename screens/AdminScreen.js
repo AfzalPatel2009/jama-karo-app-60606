@@ -32,7 +32,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
     try {
       await db.saveRates(newRates);
       if (onRatesUpdated) onRatesUpdated();
-      Alert.alert("Rates Updated ✅", "Aaj ke naye plastic rates save ho gaye hain!");
+      Alert.alert(t(language, 'ratesUpdate'), t(language, 'saveRates'));
     } catch (e) {
       Alert.alert("Error", e.message);
     }
@@ -42,7 +42,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
     const w = parseFloat(soldWeight);
     const amt = parseFloat(soldAmount);
     if (!companyName.trim() || !w || !amt) {
-      Alert.alert("Adhuri Jankari", "Company ka naam, wazan aur total amount dalein.");
+      Alert.alert(t(language, 'company'), t(language, 'soldWeight'));
       return;
     }
     try {
@@ -56,7 +56,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
       setSoldWeight('');
       setSoldAmount('');
       loadData();
-      Alert.alert("Saved! ✅", "Recycling company ki sale record ho gayi!");
+      Alert.alert(t(language, 'saleRecord'), t(language, 'saleRecord'));
     } catch (e) {
       Alert.alert("Error", e.message);
     }
@@ -70,16 +70,16 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
       <View style={styles.header}>
-        <Text style={styles.title}>👑 Admin - Jama Karo</Text>
+        <Text style={styles.title}>{t(language, 'admin')}</Text>
         <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>{t(language, 'logout')}</Text></TouchableOpacity>
       </View>
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>{t(language, 'businessStock')}</Text>
-        <Text style={styles.stat}>📥 Total Khareeda: {totalBoughtKg.toFixed(1)} kg (Kharcha: ₹{totalSpent})</Text>
-        <Text style={styles.stat}>📤 Recycling Co. ko Becha: {totalSoldKg.toFixed(1)} kg (Kamai: ₹{totalRevenue})</Text>
-        <Text style={styles.statHighlight}>📦 Bacha Hua Stock: {(totalBoughtKg - totalSoldKg).toFixed(1)} kg</Text>
-        <Text style={styles.statHighlight}>💰 Net Cashflow: ₹{totalRevenue - totalSpent}</Text>
+        <Text style={styles.stat}>{t(language, 'bought')}: {totalBoughtKg.toFixed(1)} kg (Kharcha: ₹{totalSpent})</Text>
+        <Text style={styles.stat}>{t(language, 'sold')}: {totalSoldKg.toFixed(1)} kg (Kamai: ₹{totalRevenue})</Text>
+        <Text style={styles.statHighlight}>{t(language, 'remaining')}: {(totalBoughtKg - totalSoldKg).toFixed(1)} kg</Text>
+        <Text style={styles.statHighlight}>{t(language, 'net')}: ₹{totalRevenue - totalSpent}</Text>
       </View>
 
       <View style={styles.card}>
@@ -102,9 +102,9 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>{t(language, 'sell')}</Text>
-        <TextInput style={styles.input} placeholder="Recycling Company ka Naam" value={companyName} onChangeText={setCompanyName} />
-        <TextInput style={styles.input} placeholder="Kitna Wazan Becha (kg)" keyboardType="decimal-pad" value={soldWeight} onChangeText={setSoldWeight} />
-        <TextInput style={styles.input} placeholder="Total Kitne Paise Mile (₹)" keyboardType="decimal-pad" value={soldAmount} onChangeText={setSoldAmount} />
+        <TextInput style={styles.input} placeholder=t(language, 'company') value={companyName} onChangeText={setCompanyName} />
+        <TextInput style={styles.input} placeholder=t(language, 'soldWeight') keyboardType="decimal-pad" value={soldWeight} onChangeText={setSoldWeight} />
+        <TextInput style={styles.input} placeholder=t(language, 'soldAmount') keyboardType="decimal-pad" value={soldAmount} onChangeText={setSoldAmount} />
         <TouchableOpacity style={[styles.btn, { backgroundColor: '#2563eb' }]} onPress={addB2BSale}>
           <Text style={styles.btnText}>{t(language, 'saleRecord')}</Text>
         </TouchableOpacity>
