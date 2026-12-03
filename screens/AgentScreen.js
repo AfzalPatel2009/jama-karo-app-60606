@@ -28,7 +28,7 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
   const completePickup = async (item) => {
     const rawWeight = actualWeights[item.id] ? parseFloat(actualWeights[item.id]) : parseFloat(item.weight);
     if (!rawWeight || rawWeight <= 0) {
-      Alert.alert("Galat Wazan", "Kripya sahi wazan dalein.");
+      Alert.alert(t(language, 'weight'), t(language, 'weight'));
       return;
     }
     const rate = rates[item.plasticType] || 15;
@@ -52,7 +52,7 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
       <View style={styles.header}>
-        <Text style={styles.title}>🚚 Agent: {user.name}</Text>
+        <Text style={styles.title}>{t(language, 'partner')}: {user.name}</Text>
         <TouchableOpacity onPress={fetchPickups}><Text style={{ color: '#2563eb', fontWeight: 'bold' }}>{t(language, 'refresh')}</Text></TouchableOpacity>
         <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>{t(language, 'logout')}</Text></TouchableOpacity>
       </View>
@@ -63,15 +63,15 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
         pickups.map((item) => (
           <View key={item.id} style={styles.card}>
             <Text style={styles.custName}>👤 {item.customerName} ({item.customerPhone})</Text>
-            <Text style={styles.info}>🛍️ {item.plasticType} | Approx: {item.weight} kg</Text>
-            <Text style={styles.info}>🏠 Address: {item.address}</Text>
+            <Text style={styles.info}>🛍️ {item.plasticType} | {t(language, 'weight')}: {item.weight} kg</Text>
+            <Text style={styles.info}>🏠 {t(language, 'address')}: {item.address}</Text>
             <Text style={styles.payBadge}>
               💳 Mode: {item.paymentMode} {item.upiId !== 'Cash on Pickup' ? `(${item.upiId})` : ''}
             </Text>
 
             <View style={styles.btnRow}>
               <TouchableOpacity style={styles.callBtn} onPress={() => Linking.openURL(`tel:${item.customerPhone}`)}>
-                <Text style={styles.btnText}>📞 Call</Text>
+                <Text style={styles.btnText}>{t(language, 'phone')}</Text>
               </TouchableOpacity>
               <TouchableOpacity style={styles.mapBtn} onPress={() => openMap(item.gpsLink)}>
                 <Text style={styles.btnText}>{t(language, 'gps')}</Text>
@@ -80,7 +80,7 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
 
             <TextInput
               style={styles.input}
-              placeholder={`Exact Wazan Dalein (Default: ${item.weight} kg)`}
+              placeholder={`{t(language, 'exactWeight')} (Default: ${item.weight} kg)`}
               keyboardType="decimal-pad"
               value={actualWeights[item.id] || ''}
               onChangeText={(val) => setActualWeights({ ...actualWeights, [item.id]: val })}
