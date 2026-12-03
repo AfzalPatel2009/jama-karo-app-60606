@@ -102,9 +102,9 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
 
       <View style={styles.card}>
         <Text style={styles.cardTitle}>{t(language, 'sell')}</Text>
-        <TextInput style={styles.input} placeholder=t(language, 'company') value={companyName} onChangeText={setCompanyName} />
-        <TextInput style={styles.input} placeholder=t(language, 'soldWeight') keyboardType="decimal-pad" value={soldWeight} onChangeText={setSoldWeight} />
-        <TextInput style={styles.input} placeholder=t(language, 'soldAmount') keyboardType="decimal-pad" value={soldAmount} onChangeText={setSoldAmount} />
+        <TextInput style={styles.input} placeholder={t(language, 'company')} value={companyName} onChangeText={setCompanyName} />
+        <TextInput style={styles.input} placeholder={t(language, 'soldWeight')} keyboardType="decimal-pad" value={soldWeight} onChangeText={setSoldWeight} />
+        <TextInput style={styles.input} placeholder={t(language, 'soldAmount')} keyboardType="decimal-pad" value={soldAmount} onChangeText={setSoldAmount} />
         <TouchableOpacity style={[styles.btn, { backgroundColor: '#2563eb' }]} onPress={addB2BSale}>
           <Text style={styles.btnText}>{t(language, 'saleRecord')}</Text>
         </TouchableOpacity>
