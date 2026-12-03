@@ -80,7 +80,7 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
 
             <TextInput
               style={styles.input}
-              placeholder={`{t(language, 'exactWeight')} (Default: ${item.weight} kg)`}
+              placeholder={`${t(language, 'exactWeight')} (Default: ${item.weight} kg)`}
               keyboardType="decimal-pad"
               value={actualWeights[item.id] || ''}
               onChangeText={(val) => setActualWeights({ ...actualWeights, [item.id]: val })}
