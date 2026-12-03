@@ -110,15 +110,15 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
 
   const handleBookPickup = async () => {
     if (!numericWeight || numericWeight <= 0) {
-      Alert.alert('Galat Wazan', 'Kripya plastic ka sahi wazan (kg mein) dalein.');
+      Alert.alert(t(language, 'invalidWeight'), t(language, 'weight'));
       return;
     }
     if (!address.trim()) {
-      Alert.alert('Address Missing', 'Kripya apna pura ghar ya dukaan ka address dalein.');
+      Alert.alert(t(language, 'address'), t(language, 'address'));
       return;
     }
     if (paymentMode === 'UPI' && !upiId.trim()) {
-      Alert.alert('UPI ID Missing', 'Payment lene ke liye apni UPI ID ya number dalein.');
+      Alert.alert(t(language, 'payment'), t(language, 'payment'));
       return;
     }
 
@@ -244,7 +244,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
         <Text style={styles.label}>{t(language, 'weight')}</Text>
         <TextInput
           style={styles.input}
-          placeholder="Jaise: 5 ya 2.5"
+          placeholder={t(language, 'weight')}
           keyboardType="decimal-pad"
           value={weight}
           onChangeText={setWeight}
@@ -278,7 +278,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
         <Text style={styles.label}>{t(language, 'address')}</Text>
         <TextInput
           style={[styles.input, { height: 75, textAlignVertical: 'top' }]}
-          placeholder="Pura Ghar / Dukaan ka Address likhein"
+          placeholder={t(language, 'address')}
           multiline
           value={address}
           onChangeText={setAddress}
@@ -299,7 +299,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
               onPress={() => setPaymentMode(mode)}
             >
               <Text style={paymentMode === mode ? styles.payTextActive : styles.payText}>
-                {mode === 'UPI' ? '📱 Online UPI' : '💵 Cash on Pickup'}
+                {mode === 'UPI' ? '📱 ' + t(language, 'payment') : '💵 Cash on Pickup'}
               </Text>
             </TouchableOpacity>
           ))}
@@ -320,7 +320,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
           disabled={submitting}
         >
           <Text style={styles.submitBtnText}>
-            {submitting ? 'Booking ho rahi hai...' : 'Confirm Pickup & Send WhatsApp 🚀'}
+            {submitting ? 'Booking ho rahi hai...' : t(language, 'confirm')}
           </Text>
         </TouchableOpacity>
       </View>
