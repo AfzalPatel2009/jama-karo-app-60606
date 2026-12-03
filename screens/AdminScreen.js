@@ -2,7 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert } from 'react-native';
 import { db } from '../firebaseConfig';
 
-export default function AdminScreen({ rates, onRatesUpdated, onLogout }) {
+import { t } from '../localization';
+
+export default function AdminScreen({ rates, onRatesUpdated, onLogout, language = 'hi' }) {
   const [newRates, setNewRates] = useState(rates);
   const [completedOrders, setCompletedOrders] = useState([]);
   const [b2bSales, setB2bSales] = useState([]);
@@ -69,11 +71,11 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout }) {
     <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 30 }}>
       <View style={styles.header}>
         <Text style={styles.title}>👑 Admin - Jama Karo</Text>
-        <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>Logout</Text></TouchableOpacity>
+        <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>{t(language, 'logout')}</Text></TouchableOpacity>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>📈 Business & Stock Hisaab</Text>
+        <Text style={styles.cardTitle}>{t(language, 'businessStock')}</Text>
         <Text style={styles.stat}>📥 Total Khareeda: {totalBoughtKg.toFixed(1)} kg (Kharcha: ₹{totalSpent})</Text>
         <Text style={styles.stat}>📤 Recycling Co. ko Becha: {totalSoldKg.toFixed(1)} kg (Kamai: ₹{totalRevenue})</Text>
         <Text style={styles.statHighlight}>📦 Bacha Hua Stock: {(totalBoughtKg - totalSoldKg).toFixed(1)} kg</Text>
@@ -81,7 +83,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout }) {
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>⚙️ Plastic Rates Update Karein (₹/kg)</Text>
+        <Text style={styles.cardTitle}>{t(language, 'ratesUpdate')}</Text>
         {Object.keys(newRates).map((type) => (
           <View key={type} style={styles.rateInputRow}>
             <Text style={styles.rateLabel}>{type}</Text>
@@ -94,17 +96,17 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout }) {
           </View>
         ))}
         <TouchableOpacity style={styles.btn} onPress={updateRates}>
-          <Text style={styles.btnText}>Rates Save Karein</Text>
+          <Text style={styles.btnText}>{t(language, 'saveRates')}</Text>
         </TouchableOpacity>
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>🏭 Recycling Company ko Plastic Bechein</Text>
+        <Text style={styles.cardTitle}>{t(language, 'sell')}</Text>
         <TextInput style={styles.input} placeholder="Recycling Company ka Naam" value={companyName} onChangeText={setCompanyName} />
         <TextInput style={styles.input} placeholder="Kitna Wazan Becha (kg)" keyboardType="decimal-pad" value={soldWeight} onChangeText={setSoldWeight} />
         <TextInput style={styles.input} placeholder="Total Kitne Paise Mile (₹)" keyboardType="decimal-pad" value={soldAmount} onChangeText={setSoldAmount} />
         <TouchableOpacity style={[styles.btn, { backgroundColor: '#2563eb' }]} onPress={addB2BSale}>
-          <Text style={styles.btnText}>B2B Sale Record Karein</Text>
+          <Text style={styles.btnText}>{t(language, 'saleRecord')}</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>
