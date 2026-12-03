@@ -1,158 +1,69 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvoidingView, Platform } from 'react-native';
 import { db } from '../firebaseConfig';
+import { t } from '../localization';
 
-export default function LoginScreen({ onLogin }) {
+export default function LoginScreen({ onLogin, language = 'hi' }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [staffMode, setStaffMode] = useState(false);
-  const [staffType, setStaffType] = useState('agent'); // 'agent' or 'admin'
+  const [staffType, setStaffType] = useState('agent');
   const [secretCode, setSecretCode] = useState('');
   const [checking, setChecking] = useState(false);
-
-  // Is phone ka unique session/device token
   const deviceTokenRef = useRef(`DEV_${Platform.OS}_${Math.random().toString(36).substring(2, 12)}`);
 
   const handleCustomerLogin = () => {
     const cleanName = name.trim();
     const cleanPhone = phone.replace(/[^0-9]/g, '');
-
-    if (!cleanName) {
-      Alert.alert("Naam Zaroori Hai", "Kripya apna pura naam dalein.");
-      return;
-    }
-    if (cleanPhone.length !== 10) {
-      Alert.alert("Galat Number", "Kripya 10-digit ka sahi mobile number dalein.");
-      return;
-    }
+    if (!cleanName) { Alert.alert('Naam Zaroori Hai', 'Kripya apna pura naam dalein.'); return; }
+    if (cleanPhone.length !== 10) { Alert.alert('Galat Number', 'Kripya 10-digit ka sahi mobile number dalein.'); return; }
     onLogin({ name: cleanName, phone: cleanPhone, role: 'user' });
   };
 
   const handleStaffLogin = async () => {
     const cleanName = name.trim() || 'Staff';
     const cleanPhone = phone.replace(/[^0-9]/g, '');
-
-    if (cleanPhone.length !== 10) {
-      Alert.alert("Galat Number", "Apna 10-digit mobile number dalein.");
-      return;
-    }
-
+    if (cleanPhone.length !== 10) { Alert.alert('Galat Number', 'Apna 10-digit mobile number dalein.'); return; }
     if (staffType === 'agent') {
-      if (secretCode !== 'agent123') {
-        Alert.alert("Access Denied", "Galat Pickup Partner Code!");
-        return;
-      }
-      onLogin({ name: cleanName, phone: cleanPhone, role: 'agent' });
-      return;
+      if (secretCode !== 'agent123') { Alert.alert('Access Denied', 'Galat Pickup Partner Code!'); return; }
+      onLogin({ name: cleanName, phone: cleanPhone, role: 'agent' }); return;
     }
-
-    // ADMIN 1-DEVICE + OWNER NUMBER SECURITY CHECK
     if (staffType === 'admin') {
-      if (cleanPhone !== '9511926356') {
-        Alert.alert("Unauthorized", "Admin Panel sirf Owner ke registered number par khul sakta hai!");
-        return;
-      }
-      if (secretCode !== 'admin123') {
-        Alert.alert("Access Denied", "Galat Admin Password!");
-        return;
-      }
-
+      if (cleanPhone !== '9511926356') { Alert.alert('Unauthorized', 'Admin Panel sirf Owner ke registered number par khul sakta hai!'); return; }
+      if (secretCode !== 'admin123') { Alert.alert('Access Denied', 'Galat Admin Password!'); return; }
       setChecking(true);
       const isAllowed = await db.verifyAdminDevice(deviceTokenRef.current);
       setChecking(false);
-
       if (!isAllowed) {
-        Alert.alert(
-          "Device Locked 🔒",
-          "Admin Panel pehle hi Owner ke primary phone par register ho chuka hai. Dusre device par access band hai."
-        );
+        Alert.alert('Device Locked 🔒', 'Admin Panel pehle hi Owner ke primary phone par register ho chuka hai. Dusre device par access band hai.');
         return;
       }
-
       onLogin({ name: cleanName, phone: cleanPhone, role: 'admin' });
     }
   };
 
   return (
-    <KeyboardAvoidingView
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-      style={styles.container}
-    >
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.container}>
       <View style={styles.card}>
         <Text style={styles.logo}>♻️ JAMA KARO</Text>
-        <Text style={styles.subtitle}>
-          {staffMode ? 'Partner & Admin Portal' : 'Ghar Baithe Plastic Bechein, Paisa Kamao!'}
-        </Text>
-
-        {staffMode && (
-          <View style={styles.roleContainer}>
-            <TouchableOpacity
-              style={[styles.roleBtn, staffType === 'agent' && styles.roleBtnActive]}
-              onPress={() => { setStaffType('agent'); setSecretCode(''); }}
-            >
-              <Text style={[styles.roleText, staffType === 'agent' && styles.roleTextActive]}>
-                🚚 Pickup Partner
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={[styles.roleBtn, staffType === 'admin' && styles.roleBtnActive]}
-              onPress={() => { setStaffType('admin'); setSecretCode(''); }}
-            >
-              <Text style={[styles.roleText, staffType === 'admin' && styles.roleTextActive]}>
-                👑 Owner Admin
-              </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-
-        <TextInput
-          style={styles.input}
-          placeholder="Aapka Pura Naam"
-          value={name}
-          onChangeText={setName}
-        />
-
-        <TextInput
-          style={styles.input}
-          placeholder="Mobile Number (10 digits)"
-          keyboardType="phone-pad"
-          maxLength={10}
-          value={phone}
-          onChangeText={setPhone}
-        />
-
-        {staffMode && (
-          <TextInput
-            style={styles.input}
-            placeholder={staffType === 'admin' ? "Admin Secret Password" : "Pickup Partner Code"}
-            secureTextEntry
-            value={secretCode}
-            onChangeText={setSecretCode}
-          />
-        )}
-
-        <TouchableOpacity
-          style={styles.loginBtn}
-          onPress={staffMode ? handleStaffLogin : handleCustomerLogin}
-          disabled={checking}
-        >
-          <Text style={styles.loginBtnText}>
-            {checking ? 'Device Verify Ho Raha Hai...' : 'Continue →'}
-          </Text>
+        <Text style={styles.subtitle}>{staffMode ? t(language, 'subtitleStaff') : t(language, 'subtitleCustomer')}</Text>
+        {staffMode && <View style={styles.roleContainer}>
+          <TouchableOpacity style={[styles.roleBtn, staffType === 'agent' && styles.roleBtnActive]} onPress={() => { setStaffType('agent'); setSecretCode(''); }}>
+            <Text style={[styles.roleText, staffType === 'agent' && styles.roleTextActive]}>{t(language, 'partner')}</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={[styles.roleBtn, staffType === 'admin' && styles.roleBtnActive]} onPress={() => { setStaffType('admin'); setSecretCode(''); }}>
+            <Text style={[styles.roleText, staffType === 'admin' && styles.roleTextActive]}>{t(language, 'admin')}</Text>
+          </TouchableOpacity>
+        </View>}
+        <TextInput style={styles.input} placeholder={t(language, 'name')} value={name} onChangeText={setName} />
+        <TextInput style={styles.input} placeholder={t(language, 'phone')} keyboardType="phone-pad" maxLength={10} value={phone} onChangeText={setPhone} />
+        {staffMode && <TextInput style={styles.input} placeholder={staffType === 'admin' ? 'Admin Secret Password' : 'Pickup Partner Code'} secureTextEntry value={secretCode} onChangeText={setSecretCode} />}
+        <TouchableOpacity style={styles.loginBtn} onPress={staffMode ? handleStaffLogin : handleCustomerLogin} disabled={checking}>
+          <Text style={styles.loginBtnText}>{checking ? 'Device Verify Ho Raha Hai...' : t(language, 'continue')}</Text>
         </TouchableOpacity>
       </View>
-
-      {/* Bottom Discrete Switch (Like Flipkart Seller/Partner Link) */}
-      <TouchableOpacity
-        style={styles.staffSwitch}
-        onPress={() => {
-          setStaffMode(!staffMode);
-          setSecretCode('');
-        }}
-      >
-        <Text style={styles.staffSwitchText}>
-          {staffMode ? '← Customer Login par Wapas Jayein' : 'Delivery Partner / Staff Login'}
-        </Text>
+      <TouchableOpacity style={styles.staffSwitch} onPress={() => { setStaffMode(!staffMode); setSecretCode(''); }}>
+        <Text style={styles.staffSwitchText}>{staffMode ? t(language, 'customerLogin') : t(language, 'staffLogin')}</Text>
       </TouchableOpacity>
     </KeyboardAvoidingView>
   );
