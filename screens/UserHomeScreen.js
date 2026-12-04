@@ -7,7 +7,18 @@ import { db } from '../firebaseConfig';
 import { t } from '../localization';
 
 export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' }) {
-  const [myPickups, setMyPickups] = useState([]);\n  const loadMyPickups = async () => { try { const all = await db.getDocs('pickups'); setMyPickups(all.filter(item => item.customerPhone === user.phone).sort((a,b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))); } catch (e) { console.log('Order history load failed', e); } };\n  useEffect(() => { loadMyPickups(); }, [user.phone]);\n\n  const plasticOptions = Object.keys(rates);
+  const [myPickups, setMyPickups] = useState([]);
+  const loadMyPickups = async () => {
+    try {
+      const all = await db.getDocs('pickups');
+      const mine = all.filter(item => item.customerPhone === user.phone);
+      mine.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+      setMyPickups(mine);
+    } catch (e) { console.log('Order history load failed', e); }
+  };
+  useEffect(() => { loadMyPickups(); }, [user.phone]);
+
+  const plasticOptions = Object.keys(rates);
   const [plasticType, setPlasticType] = useState(plasticOptions[0] || 'PET Bottles');
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -196,7 +207,13 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>📦 My Pickup Orders / Order Status</Text>\n        <TouchableOpacity onPress={loadMyPickups} style={styles.gpsBtn}><Text style={styles.gpsBtnText}>🔄 Refresh My Orders</Text></TouchableOpacity>\n        {myPickups.length === 0 ? <Text style={styles.rateText}>Abhi aapka koi saved order nahi dikh raha.</Text> : myPickups.map(order => <View key={order.id} style={styles.rateRow}><View style={{ flex: 1 }}><Text style={styles.rateText}>{order.plasticType} • {order.weight} kg</Text><Text style={styles.rateText}>₹{order.estimatedAmount} | {order.status || 'Pending'}</Text><Text style={styles.rateText}>{order.createdAt ? new Date(order.createdAt).toLocaleString() : ''}</Text></View></View>)}\n      </View>\n\n      <View style={styles.card}>\n        <Text style={styles.cardTitle}>{t(language, 'bookPickup')}</Text>
+        <Text style={styles.cardTitle}>📦 My Pickup Orders / Order Status</Text>
+        <TouchableOpacity onPress={loadMyPickups} style={styles.gpsBtn}><Text style={styles.gpsBtnText}>🔄 Refresh My Orders</Text></TouchableOpacity>
+        {myPickups.length === 0 ? <Text style={styles.rateText}>Abhi aapka koi saved order nahi dikh raha.</Text> : myPickups.map(order => <View key={order.id} style={styles.rateRow}><View style={{ flex: 1 }}><Text style={styles.rateText}>{order.plasticType} • {order.weight} kg</Text><Text style={styles.rateText}>₹{order.estimatedAmount} | {order.status || 'Pending'}</Text><Text style={styles.rateText}>{order.createdAt ? new Date(order.createdAt).toLocaleString() : ''}</Text></View></View>)}
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>{bookPickup')}</Text>
 
         <Text style={styles.label}>{t(language, 'category')}</Text>
         <TouchableOpacity
