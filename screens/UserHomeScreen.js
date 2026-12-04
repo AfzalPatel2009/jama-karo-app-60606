@@ -153,7 +153,8 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
     };
 
     try {
-      await db.addDoc("pickups", orderData);\n      loadMyPickups();
+      await db.addDoc("pickups", orderData);
+      await loadMyPickups();
     } catch (dbErr) {
       console.log("DB save skipped:", dbErr.message);
     }
