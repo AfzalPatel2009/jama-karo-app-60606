@@ -6,7 +6,7 @@ import { t } from '../localization';
 
 export default function AdminScreen({ rates, onRatesUpdated, onLogout, language = 'hi' }) {
   const [newRates, setNewRates] = useState(rates);
-  const [completedOrders, setCompletedOrders] = useState([]);
+  const [allOrders, setAllOrders] = useState([]);\n  const [completedOrders, setCompletedOrders] = useState([]);
   const [b2bSales, setB2bSales] = useState([]);
 
   const [companyName, setCompanyName] = useState('');
@@ -19,7 +19,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
 
   const loadData = async () => {
     const allPickups = await db.getDocs("pickups");
-    setCompletedOrders(allPickups.filter(item => item.status === 'Completed'));
+    setAllOrders(allPickups);\n    setCompletedOrders(allPickups.filter(item => item.status === 'Completed'));
     const allSales = await db.getDocs("b2b_sales");
     setB2bSales(allSales);
   };
@@ -75,7 +75,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>{t(language, 'businessStock')}</Text>
+        <Text style={styles.cardTitle}>📊 Pickup Operations Overview</Text>\n        <Text style={styles.stat}>All Orders: {allOrders.length}</Text>\n        <Text style={styles.stat}>Pending: {allOrders.filter(o => o.status === 'Pending').length}</Text>\n        <Text style={styles.stat}>Agent Assigned: {allOrders.filter(o => o.status === 'Assigned').length}</Text>\n        <Text style={styles.statHighlight}>Completed: {allOrders.filter(o => o.status === 'Completed').length}</Text>\n        <TouchableOpacity style={styles.btn} onPress={loadData}><Text style={styles.btnText}>🔄 Refresh Orders & Dashboard</Text></TouchableOpacity>\n      </View>\n\n      <View style={styles.card}>\n        <Text style={styles.cardTitle}>{t(language, 'businessStock')}</Text>
         <Text style={styles.stat}>{t(language, 'bought')}: {totalBoughtKg.toFixed(1)} kg (Kharcha: ₹{totalSpent})</Text>
         <Text style={styles.stat}>{t(language, 'sold')}: {totalSoldKg.toFixed(1)} kg (Kamai: ₹{totalRevenue})</Text>
         <Text style={styles.statHighlight}>{t(language, 'remaining')}: {(totalBoughtKg - totalSoldKg).toFixed(1)} kg</Text>
