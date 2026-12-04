@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView, Alert, Linking, Image } from 'react-native';
 import * as Location from 'expo-location';
 import * as ImagePicker from 'expo-image-picker';
@@ -7,7 +7,7 @@ import { db } from '../firebaseConfig';
 import { t } from '../localization';
 
 export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' }) {
-  const plasticOptions = Object.keys(rates);
+  const [myPickups, setMyPickups] = useState([]);\n  const loadMyPickups = async () => { try { const all = await db.getDocs('pickups'); setMyPickups(all.filter(item => item.customerPhone === user.phone).sort((a,b) => String(b.createdAt || '').localeCompare(String(a.createdAt || ''))); } catch (e) { console.log('Order history load failed', e); } };\n  useEffect(() => { loadMyPickups(); }, [user.phone]);\n\n  const plasticOptions = Object.keys(rates);
   const [plasticType, setPlasticType] = useState(plasticOptions[0] || 'PET Bottles');
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -142,7 +142,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
     };
 
     try {
-      await db.addDoc("pickups", orderData);
+      await db.addDoc("pickups", orderData);\n      loadMyPickups();
     } catch (dbErr) {
       console.log("DB save skipped:", dbErr.message);
     }
