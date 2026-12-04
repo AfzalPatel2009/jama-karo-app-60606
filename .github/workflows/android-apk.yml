@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-apk:
@@ -43,10 +43,18 @@ jobs:
           cd android
           chmod +x gradlew
           ./gradlew --no-daemon --max-workers=2 assembleRelease
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: Jama-Karo-Android-APK
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
+      - name: Publish APK as GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: jama-karo-build-${{ github.run_number }}
+          name: Jama Karo APK Build ${{ github.run_number }}
+          files: android/app/build/outputs/apk/release/app-release.apk
+          make_latest: true
+          generate_release_notes: true
