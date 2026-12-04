@@ -6,7 +6,8 @@ import { t } from '../localization';
 
 export default function AdminScreen({ rates, onRatesUpdated, onLogout, language = 'hi' }) {
   const [newRates, setNewRates] = useState(rates);
-  const [allOrders, setAllOrders] = useState([]);\n  const [completedOrders, setCompletedOrders] = useState([]);
+  const [allOrders, setAllOrders] = useState([]);
+  const [completedOrders, setCompletedOrders] = useState([]);
   const [b2bSales, setB2bSales] = useState([]);
 
   const [companyName, setCompanyName] = useState('');
@@ -19,7 +20,8 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
 
   const loadData = async () => {
     const allPickups = await db.getDocs("pickups");
-    setAllOrders(allPickups);\n    setCompletedOrders(allPickups.filter(item => item.status === 'Completed'));
+    setAllOrders(allPickups);
+    setCompletedOrders(allPickups.filter(item => item.status === 'Completed'));
     const allSales = await db.getDocs("b2b_sales");
     setB2bSales(allSales);
   };
