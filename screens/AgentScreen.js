@@ -72,7 +72,9 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
           <View key={item.id} style={styles.card}>
             <Text style={styles.custName}>👤 {item.customerName} ({item.customerPhone})</Text>
             <Text style={styles.info}>🛍️ {item.plasticType} | {t(language, 'weight')}: {item.weight} kg</Text>
-            <Text style={styles.info}>🏠 {t(language, 'address')}: {item.address}</Text>\n            <Text style={styles.payBadge}>📌 Status: {item.status === "Assigned" ? "Assigned to You" : "Available"}</Text>\n            {item.status === "Pending" && <TouchableOpacity style={styles.acceptBtn} onPress={() => acceptPickup(item)}><Text style={styles.btnText}>✅ Accept This Pickup</Text></TouchableOpacity>}
+            <Text style={styles.info}>🏠 {t(language, 'address')}: {item.address}</Text>
+            <Text style={styles.payBadge}>📌 Status: {item.status === "Assigned" ? "Assigned to You" : "Available"}</Text>
+            {item.status === "Pending" && <TouchableOpacity style={styles.acceptBtn} onPress={() => acceptPickup(item)}><Text style={styles.btnText}>✅ Accept This Pickup</Text></TouchableOpacity>}
             <Text style={styles.payBadge}>
               💳 Mode: {item.paymentMode} {item.upiId !== 'Cash on Pickup' ? `(${item.upiId})` : ''}
             </Text>
@@ -119,6 +121,7 @@ const styles = StyleSheet.create({
   mapBtn: { flex: 1, backgroundColor: '#2563eb', padding: 10, borderRadius: 8, marginLeft: 5, alignItems: 'center' },
   btnText: { color: '#fff', fontWeight: 'bold' },
   input: { borderWidth: 1, borderColor: '#d1d5db', borderRadius: 8, padding: 10, marginTop: 10, backgroundColor: '#f9fafb' },
-  acceptBtn: { backgroundColor: '#1d4ed8', padding: 12, borderRadius: 8, alignItems: 'center', marginTop: 10 },\n  doneBtn: { backgroundColor: '#15803d', padding: 12, borderRadius: 8, alignItems: 'center', marginTop: 10 },
+  acceptBtn: { backgroundColor: '#1d4ed8', padding: 12, borderRadius: 8, alignItems: 'center', marginTop: 10 },
+  doneBtn: { backgroundColor: '#15803d', padding: 12, borderRadius: 8, alignItems: 'center', marginTop: 10 },
   doneBtnText: { color: '#fff', fontWeight: 'bold' }
 });
