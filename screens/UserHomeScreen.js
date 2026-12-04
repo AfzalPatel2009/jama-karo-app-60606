@@ -196,7 +196,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>{t(language, 'bookPickup')}</Text>
+        <Text style={styles.cardTitle}>📦 My Pickup Orders / Order Status</Text>\n        <TouchableOpacity onPress={loadMyPickups} style={styles.gpsBtn}><Text style={styles.gpsBtnText}>🔄 Refresh My Orders</Text></TouchableOpacity>\n        {myPickups.length === 0 ? <Text style={styles.rateText}>Abhi aapka koi saved order nahi dikh raha.</Text> : myPickups.map(order => <View key={order.id} style={styles.rateRow}><View style={{ flex: 1 }}><Text style={styles.rateText}>{order.plasticType} • {order.weight} kg</Text><Text style={styles.rateText}>₹{order.estimatedAmount} | {order.status || 'Pending'}</Text><Text style={styles.rateText}>{order.createdAt ? new Date(order.createdAt).toLocaleString() : ''}</Text></View></View>)}\n      </View>\n\n      <View style={styles.card}>\n        <Text style={styles.cardTitle}>{t(language, 'bookPickup')}</Text>
 
         <Text style={styles.label}>{t(language, 'category')}</Text>
         <TouchableOpacity
