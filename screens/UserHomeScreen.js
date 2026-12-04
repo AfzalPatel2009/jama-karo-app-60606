@@ -214,7 +214,7 @@ export default function UserHomeScreen({ user, rates, onLogout, language = 'hi' 
       </View>
 
       <View style={styles.card}>
-        <Text style={styles.cardTitle}>{bookPickup')}</Text>
+        <Text style={styles.cardTitle}>{t(language, 'bookPickup')}</Text>
 
         <Text style={styles.label}>{t(language, 'category')}</Text>
         <TouchableOpacity
