@@ -6,6 +6,7 @@ import { t } from '../localization';
 
 export default function AdminScreen({ rates, onRatesUpdated, onLogout, language = 'hi' }) {
   const [newRates, setNewRates] = useState(rates);
+  const [allOrders, setAllOrders] = useState([]);
   const [completedOrders, setCompletedOrders] = useState([]);
   const [b2bSales, setB2bSales] = useState([]);
 
@@ -19,6 +20,7 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
 
   const loadData = async () => {
     const allPickups = await db.getDocs("pickups");
+    setAllOrders(allPickups);
     setCompletedOrders(allPickups.filter(item => item.status === 'Completed'));
     const allSales = await db.getDocs("b2b_sales");
     setB2bSales(allSales);
@@ -72,6 +74,15 @@ export default function AdminScreen({ rates, onRatesUpdated, onLogout, language 
       <View style={styles.header}>
         <Text style={styles.title}>{t(language, 'admin')}</Text>
         <TouchableOpacity onPress={onLogout}><Text style={styles.logout}>{t(language, 'logout')}</Text></TouchableOpacity>
+      </View>
+
+      <View style={styles.card}>
+        <Text style={styles.cardTitle}>📊 Pickup Operations Overview</Text>
+        <Text style={styles.stat}>All Orders: {allOrders.length}</Text>
+        <Text style={styles.stat}>Pending: {allOrders.filter(o => o.status === 'Pending').length}</Text>
+        <Text style={styles.stat}>Agent Assigned: {allOrders.filter(o => o.status === 'Assigned').length}</Text>
+        <Text style={styles.statHighlight}>Completed: {allOrders.filter(o => o.status === 'Completed').length}</Text>
+        <TouchableOpacity style={styles.btn} onPress={loadData}><Text style={styles.btnText}>🔄 Refresh Orders & Dashboard</Text></TouchableOpacity>
       </View>
 
       <View style={styles.card}>
