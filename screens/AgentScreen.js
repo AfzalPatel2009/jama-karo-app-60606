@@ -17,7 +17,15 @@ export default function AgentScreen({ user, rates, onLogout, language = 'hi' }) 
     fetchPickups();
   }, []);
 
-  const acceptPickup = async (item) => {\n    try {\n      await db.updateDoc("pickups", item.id, { status: "Assigned", assignedAgentName: user.name, assignedAgentPhone: user.phone, assignedAt: new Date().toISOString() });\n      Alert.alert("Order Accepted", "Pickup ab aapke naam assign ho gaya hai.");\n      fetchPickups();\n    } catch (err) { Alert.alert("Error", err.message); }\n  };\n\n  const openMap = (url) => {
+  const acceptPickup = async (item) => {
+    try {
+      await db.updateDoc("pickups", item.id, { status: "Assigned", assignedAgentName: user.name, assignedAgentPhone: user.phone, assignedAt: new Date().toISOString() });
+      Alert.alert("Order Accepted", "Pickup ab aapke naam assign ho gaya hai.");
+      fetchPickups();
+    } catch (err) { Alert.alert("Error", err.message); }
+  };
+
+  const openMap = (url) => {
     if (url && url.startsWith('http')) {
       Linking.openURL(url);
     } else {
