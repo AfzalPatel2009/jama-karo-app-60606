@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvoidingView, Platform } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, KeyboardAvoidingView } from 'react-native';
 import { db } from '../firebaseConfig';
 import { t } from '../localization';
 
@@ -10,7 +10,6 @@ export default function LoginScreen({ onLogin, language = 'hi' }) {
   const [staffType, setStaffType] = useState('agent');
   const [secretCode, setSecretCode] = useState('');
   const [checking, setChecking] = useState(false);
-  const deviceTokenRef = useRef(`DEV_${Platform.OS}_${Math.random().toString(36).substring(2, 12)}`);
 
   const handleCustomerLogin = () => {
     const cleanName = name.trim();
@@ -31,13 +30,7 @@ export default function LoginScreen({ onLogin, language = 'hi' }) {
     if (staffType === 'admin') {
       if (cleanPhone !== '9511926356') { Alert.alert('Unauthorized', 'Admin Panel sirf Owner ke registered number par khul sakta hai!'); return; }
       if (secretCode !== 'admin123') { Alert.alert('Access Denied', 'Galat Admin Password!'); return; }
-      setChecking(true);
-      const isAllowed = await db.verifyAdminDevice(deviceTokenRef.current);
-      setChecking(false);
-      if (!isAllowed) {
-        Alert.alert('Device Locked 🔒', 'Admin Panel pehle hi Owner ke primary phone par register ho chuka hai. Dusre device par access band hai.');
-        return;
-      }
+      // Admin device lock removed: owner can sign in from any device.
       onLogin({ name: cleanName, phone: cleanPhone, role: 'admin' });
     }
   };
